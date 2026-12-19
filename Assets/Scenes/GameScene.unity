@@ -1130,6 +1130,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1754993016}
   - component: {fileID: 1754993017}
+  - component: {fileID: 1754993018}
   m_Layer: 0
   m_Name: BoidsManager
   m_TagString: Untagged
@@ -1186,6 +1187,22 @@ MonoBehaviour:
   foodDetectRadius: 10
   predatorSpeed: 10.5
   predatorLifetime: 20
+--- !u!114 &1754993018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754993015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50132d467a75de949a5d93108f4fc338, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolController
+  boidsManager: {fileID: 1754993017}
+  mainCamera: {fileID: 330585545}
+  currentTool: 0
+  spawnDistance: 15
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
