@@ -1,0 +1,23 @@
+{
+    "asset": "33fe39c3cd38a2540bea60cd9d41d3c0",
+    "fileName": "01a23822-8898-76a4-9ace-d6c1d89684ed.glb",
+    "prompt": "A seabed. Because the whole scene will be the bottom of the ocean this mesh should be on the bottom of the scene and cover the whole floor. It should be sand and some rocks. It should be flat completly and more cartoonish, I do not want it to be realistic, just simple bottom of the oceam. And I want just a seabed not the water as well ",
+    "negativePrompt": "",
+    "model": "model3d-tripo-p1",
+    "modelName": "Tripo P1",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "promptImageReferenceGuid": "3b90521e5b1c80549872709d9daae98a",
+    "modelReferenceGuid": "",
+    "multiviewFrontGuid": "",
+    "multiviewBackGuid": "",
+    "multiviewLeftGuid": "",
+    "multiviewRightGuid": "",
+    "multiviewTopGuid": "",
+    "multiviewBottomGuid": "",
+    "multiviewLeftFrontGuid": "",
+    "multiviewRightFrontGuid": "",
+    "faceLimit": -1
+}

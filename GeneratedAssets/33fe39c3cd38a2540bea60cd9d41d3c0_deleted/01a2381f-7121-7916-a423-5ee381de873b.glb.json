@@ -1,0 +1,23 @@
+{
+  "asset": "33fe39c3cd38a2540bea60cd9d41d3c0",
+  "fileName": "01a2381f-7121-7916-a423-5ee381de873b.glb",
+  "prompt": "A seabed. Because the whole scene will be the bottom of the ocean this mesh should be on the bottom of the scene and cover the whole floor. It should be sand and some rocks ",
+  "negativePrompt": "",
+  "model": "model3d-tripo-p1",
+  "modelName": "Tripo P1",
+  "customSeed": -1,
+  "w3CTraceId": "",
+  "feedback": -1,
+  "refinementMode": "Generation",
+  "promptImageReferenceGuid": "3b90521e5b1c80549872709d9daae98a",
+  "modelReferenceGuid": "",
+  "multiviewFrontGuid": "",
+  "multiviewBackGuid": "",
+  "multiviewLeftGuid": "",
+  "multiviewRightGuid": "",
+  "multiviewTopGuid": "",
+  "multiviewBottomGuid": "",
+  "multiviewLeftFrontGuid": "",
+  "multiviewRightFrontGuid": "",
+  "faceLimit": -1
+}
