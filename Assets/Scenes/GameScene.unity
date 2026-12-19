@@ -1001,8 +1001,8 @@ Transform:
   m_GameObject: {fileID: 1405574000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 2, z: 0.5}
-  m_LocalScale: {x: 1, y: 4, z: 1}
+  m_LocalPosition: {x: 0.5, y: 5, z: 0.5}
+  m_LocalScale: {x: 5, y: 10, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1120,6 +1120,72 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1754993015
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1754993016}
+  - component: {fileID: 1754993017}
+  m_Layer: 0
+  m_Name: BoidsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1754993016
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754993015}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.98999, y: -0, z: -13.98999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1754993017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754993015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ca7bb7d7bbd2244a4951c1dd96553a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoidsManager
+  fishPrefab: {fileID: 2629800745123506433, guid: d74f960d7dacd1249ae9b78ee1f227fd, type: 3}
+  foodPrefab: {fileID: 7469761419690905802, guid: 2b54b1f87f6bdb045944345209e24dff, type: 3}
+  predatorPrefab: {fileID: 9061073777555455886, guid: 849d4b21c352f6b468f05b95c6112f3e, type: 3}
+  boundsCenter: {x: 0, y: 12, z: 0}
+  boundsSize: {x: 40, y: 20, z: 40}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  targetFishCount: 500
+  separationWeight: 1.8
+  alignmentWeight: 1.2
+  cohesionWeight: 1
+  neighborRadius: 4
+  maxSpeed: 8
+  fearWeight: 5
+  separationRadius: 1.5
+  maxSteerForce: 12
+  boundsWeight: 4
+  foodWeight: 3.5
+  foodDetectRadius: 10
+  predatorSpeed: 10.5
+  predatorLifetime: 20
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1133,3 +1199,4 @@ SceneRoots:
   - {fileID: 256738341}
   - {fileID: 828850921}
   - {fileID: 154741655}
+  - {fileID: 1754993016}
