@@ -9,6 +9,8 @@ public class BoidsManager : MonoBehaviour
     public GameObject predatorPrefab;
 
     [Header("Strefa symulacji")]
+    public Transform groundPlane;
+    public float waterHeight = 25f;
     public Vector3 boundsCenter = new Vector3(0f, 12f, 0f);
     public Vector3 boundsSize = new Vector3(40f, 20f, 40f);
     public LayerMask obstacleLayer;
@@ -63,8 +65,21 @@ public class BoidsManager : MonoBehaviour
 
     void Start()
     {
+        SyncBoundsWithPlane();
         InitializePool();
         SetFishCount(targetFishCount);
+    }
+
+    void SyncBoundsWithPlane()
+    {
+        if (groundPlane == null) return;
+
+        if (groundPlane.TryGetComponent<Renderer>(out var rend))
+        {
+            Bounds b = rend.bounds;
+            boundsSize = new Vector3(b.size.x, waterHeight, b.size.z);
+            boundsCenter = new Vector3(b.center.x, b.max.y + waterHeight * 0.5f, b.center.z);
+        }
     }
 
     void InitializePool()
@@ -164,6 +179,7 @@ public class BoidsManager : MonoBehaviour
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
 
+        SyncBoundsWithPlane();
         UpdateFoods(dt);
         UpdatePredators(dt);
         RebuildSpatialGrid();
@@ -179,7 +195,6 @@ public class BoidsManager : MonoBehaviour
         return pos;
     }
 
-    // Twarde wypchnięcie z wnętrza skały (gwarantuje brak przenikania)
     void ResolveObstacleCollision(ref Vector3 pos, ref Vector3 vel, float bodyRadius)
     {
         int count = Physics.OverlapSphereNonAlloc(pos, bodyRadius, obstacleBuffer, obstacleLayer);
@@ -199,14 +214,12 @@ public class BoidsManager : MonoBehaviour
             }
             else
             {
-                // Gdy agent trafi dokładnie w środek przeszkody
                 normal = (pos - col.bounds.center).normalized;
                 if (normal.sqrMagnitude < 0.01f) normal = Vector3.up;
             }
 
             pos = closest + normal * (bodyRadius + 0.08f);
 
-            // Odbij prędkość od ściany przeszkody
             float dot = Vector3.Dot(vel, normal);
             if (dot < 0f)
                 vel -= normal * (dot * 1.4f);
@@ -297,21 +310,18 @@ public class BoidsManager : MonoBehaviour
                 accel += toCenter.normalized * cohesionWeight;
             }
 
-            // Silniejsze miękkie zawracanie przed granicami
             Vector3 offset = pos - boundsCenter;
             float margin = 2.5f;
             if (Mathf.Abs(offset.x) > halfBounds.x - margin) accel.x -= Mathf.Sign(offset.x) * boundsWeight;
             if (Mathf.Abs(offset.y) > halfBounds.y - margin) accel.y -= Mathf.Sign(offset.y) * boundsWeight;
             if (Mathf.Abs(offset.z) > halfBounds.z - margin) accel.z -= Mathf.Sign(offset.z) * boundsWeight;
 
-            // Szersze wykrywanie przeszkód (SphereCast zamiast cienkiego promienia)
             if (vel.sqrMagnitude > 0.01f && Physics.SphereCast(pos, obstacleAvoidRadius, vel.normalized, out RaycastHit hit, obstacleAvoidDistance, obstacleLayer))
             {
                 float urgency = 1f - (hit.distance / obstacleAvoidDistance);
                 accel += hit.normal * (boundsWeight * (1.5f + urgency * 3f));
             }
 
-            // Przyciąganie do pokarmu
             for (int f = activeFoods.Count - 1; f >= 0; f--)
             {
                 Transform food = activeFoods[f];
@@ -329,7 +339,6 @@ public class BoidsManager : MonoBehaviour
                 }
             }
 
-            // Ucieczka przed drapieżnikiem
             for (int p = 0; p < activePredators.Count; p++)
             {
                 Vector3 away = pos - activePredators[p].transform.position;
@@ -347,14 +356,12 @@ public class BoidsManager : MonoBehaviour
 
             pos += vel * dt;
 
-            // 1. Twarda blokada przed wyleceniem za strefę symulacji
             Vector3 clampedPos = ClampToBounds(pos, 0.4f);
             if (clampedPos.x != pos.x) vel.x = -vel.x * 0.6f;
             if (clampedPos.y != pos.y) vel.y = -vel.y * 0.6f;
             if (clampedPos.z != pos.z) vel.z = -vel.z * 0.6f;
             pos = clampedPos;
 
-            // 2. Twarda blokada przed przenikaniem przez skały
             ResolveObstacleCollision(ref pos, ref vel, 0.35f);
 
             positions[i] = pos;
@@ -403,7 +410,6 @@ public class BoidsManager : MonoBehaviour
 
             Vector3 steer = (target - pos).normalized * predatorSpeed;
 
-            // Separacja między drapieżnikami (żeby nie kręciły się w kółko w siebie)
             for (int j = 0; j < activePredators.Count; j++)
             {
                 if (i == j || activePredators[j].transform == null) continue;
@@ -416,13 +422,11 @@ public class BoidsManager : MonoBehaviour
                 }
             }
 
-            // Omijanie przeszkód przez drapieżnika (SphereCast)
             if (pd.velocity.sqrMagnitude > 0.01f && Physics.SphereCast(pos, 1.0f, pd.velocity.normalized, out RaycastHit hit, 5.5f, obstacleLayer))
             {
                 steer += hit.normal * (predatorSpeed * 3.5f);
             }
 
-            // Zawracanie przed granicami
             Vector3 off = pos - boundsCenter;
             if (Mathf.Abs(off.x) > halfBounds.x - 2f) steer.x -= Mathf.Sign(off.x) * predatorSpeed * 2f;
             if (Mathf.Abs(off.y) > halfBounds.y - 2f) steer.y -= Mathf.Sign(off.y) * predatorSpeed * 2f;
@@ -433,7 +437,6 @@ public class BoidsManager : MonoBehaviour
 
             pos += pd.velocity * dt;
 
-            // Twarde granice i brak przenikania przez skały
             Vector3 clamped = ClampToBounds(pos, 1.0f);
             if (clamped.x != pos.x) pd.velocity.x = -pd.velocity.x * 0.7f;
             if (clamped.y != pos.y) pd.velocity.y = -pd.velocity.y * 0.7f;

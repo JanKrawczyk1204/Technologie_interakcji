@@ -20,6 +20,17 @@ public class ToolController : MonoBehaviour
         var mouse = Mouse.current;
         if (mouse == null || Time.timeScale == 0f) return;
 
+        var kb = Keyboard.current;
+        if (kb != null)
+        {
+            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame)
+                SelectFood();
+            if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame)
+                SelectPredator();
+            if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame)
+                SelectEraser();
+        }
+
         // Ignoruj kliknięcia na przyciski UI
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;

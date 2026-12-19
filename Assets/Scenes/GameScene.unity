@@ -641,7 +641,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -70}
+  m_AnchoredPosition: {x: 0, y: -140}
   m_SizeDelta: {x: 320, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &135361408
@@ -2169,7 +2169,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -70}
+  m_AnchoredPosition: {x: 0, y: -140}
   m_SizeDelta: {x: 320, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &409042941
@@ -4359,7 +4359,27 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "STEROWANIE:\r\nW, A, S, D / Strza\u0142ki \u2013 ruch kamery\r\nQ / Left Shift \u2013 w d\xF3\u0142\r\nE / Spacja \u2013 w g\xF3r\u0119\r\nPPM (przytrzymaj) \u2013 obr\xF3t kamery\r\nLPM \u2013 u\u017Cyj wybranego narz\u0119dzia (Pokarm / Drapie\u017Cnik / Gumka)\r\nTAB \u2013 poka\u017C / ukryj panel parametr\xF3w\r\nESC \u2013 pauza"
+  m_text: 'CONTROLS:
+
+    W, A, S, D / Arrows - Move camera
+
+    Q / Left Shift - Move down
+
+    E / Space - Move up
+
+    RMB (hold) - Rotate camera
+
+    LMB - Use selected tool
+
+    1 - Food tool
+
+    2 - Predator tool
+
+    3 - Eraser tool
+
+    TAB - Toggle parameters panel
+
+    ESC - Pause'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5803,7 +5823,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -70}
   m_SizeDelta: {x: 320, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1472830421
@@ -6881,6 +6901,8 @@ MonoBehaviour:
   fishPrefab: {fileID: 2629800745123506433, guid: d74f960d7dacd1249ae9b78ee1f227fd, type: 3}
   foodPrefab: {fileID: 7469761419690905802, guid: 2b54b1f87f6bdb045944345209e24dff, type: 3}
   predatorPrefab: {fileID: 9061073777555455886, guid: 849d4b21c352f6b468f05b95c6112f3e, type: 3}
+  groundPlane: {fileID: 1480350603}
+  waterHeight: 25
   boundsCenter: {x: 0, y: 12, z: 0}
   boundsSize: {x: 40, y: 20, z: 40}
   obstacleLayer:
@@ -7087,7 +7109,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -70}
   m_SizeDelta: {x: 320, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1831110051
@@ -7414,7 +7436,27 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "STEROWANIE:\r\nW, A, S, D / Strza\u0142ki \u2013 ruch kamery\r\nQ / Left Shift \u2013 w d\xF3\u0142\r\nE / Spacja \u2013 w g\xF3r\u0119\r\nPPM (przytrzymaj) \u2013 obr\xF3t kamery\r\nLPM \u2013 u\u017Cyj wybranego narz\u0119dzia (Pokarm / Drapie\u017Cnik / Gumka)\r\nTAB \u2013 poka\u017C / ukryj panel parametr\xF3w\r\nESC \u2013 pauza"
+  m_text: 'CONTROLS:
+
+    W, A, S, D / Arrows - Move camera
+
+    Q / Left Shift - Move down
+
+    E / Space - Move up
+
+    RMB (hold) - Rotate camera
+
+    LMB - Use selected tool
+
+    1 - Food tool
+
+    2 - Predator tool
+
+    3 - Eraser tool
+
+    TAB - Toggle parameters panel
+
+    ESC - Pause'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
