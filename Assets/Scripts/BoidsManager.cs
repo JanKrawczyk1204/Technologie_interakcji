@@ -16,7 +16,7 @@ public class BoidsManager : MonoBehaviour
     public LayerMask obstacleLayer;
 
     [Header("Parametry ławicy (suwaki UI)")]
-    [Range(50, 1500)] public int targetFishCount = 500;
+    [Range(0, 1500)] public int targetFishCount = 500;
     [Range(0f, 5f)] public float separationWeight = 1.8f;
     [Range(0f, 5f)] public float alignmentWeight = 1.2f;
     [Range(0f, 5f)] public float cohesionWeight = 1.0f;
@@ -33,7 +33,8 @@ public class BoidsManager : MonoBehaviour
     public float foodWeight = 3.5f;
     public float foodDetectRadius = 10f;
     public float predatorSpeed = 10.5f;
-    public float predatorLifetime = 20f;
+    public float predatorEatRadius = 1.4f;
+    public float predatorEatCooldown = 0.6f;
 
     // Dane agentów (Object Pool)
     private const int MAX_POOL_SIZE = 1500;
@@ -57,7 +58,7 @@ public class BoidsManager : MonoBehaviour
     {
         public Transform transform;
         public Vector3 velocity;
-        public float timeLeft;
+        public float eatCooldown;
     }
 
     public int ActiveFishCount => activeFishCount;
@@ -94,7 +95,7 @@ public class BoidsManager : MonoBehaviour
 
     public void SetFishCount(int count)
     {
-        targetFishCount = Mathf.Clamp(count, 50, MAX_POOL_SIZE);
+        targetFishCount = Mathf.Clamp(count, 0, MAX_POOL_SIZE);
 
         while (activeFishCount < targetFishCount)
         {
@@ -118,6 +119,27 @@ public class BoidsManager : MonoBehaviour
         }
     }
 
+    void EatFishAt(int index)
+    {
+        if (index < 0 || index >= activeFishCount) return;
+
+        int lastIdx = activeFishCount - 1;
+        fishTransforms[index].gameObject.SetActive(false);
+
+        if (index != lastIdx)
+        {
+            Transform eatenTransform = fishTransforms[index];
+            fishTransforms[index] = fishTransforms[lastIdx];
+            fishTransforms[lastIdx] = eatenTransform;
+
+            positions[index] = positions[lastIdx];
+            velocities[index] = velocities[lastIdx];
+        }
+
+        activeFishCount--;
+        targetFishCount = activeFishCount;
+    }
+
     public void SpawnFood(Vector3 pos)
     {
         pos = ClampToBounds(pos, 0.5f);
@@ -133,7 +155,7 @@ public class BoidsManager : MonoBehaviour
         {
             transform = p.transform,
             velocity = Random.onUnitSphere * predatorSpeed * 0.5f,
-            timeLeft = predatorLifetime
+            eatCooldown = 0f
         });
     }
 
@@ -388,24 +410,41 @@ public class BoidsManager : MonoBehaviour
     void UpdatePredators(float dt)
     {
         Vector3 halfBounds = boundsSize * 0.5f;
+        float eatRadius2 = predatorEatRadius * predatorEatRadius;
+
         for (int i = activePredators.Count - 1; i >= 0; i--)
         {
             PredatorData pd = activePredators[i];
-            pd.timeLeft -= dt;
-            if (pd.timeLeft <= 0f || pd.transform == null)
+            if (pd.transform == null)
             {
-                if (pd.transform != null) Destroy(pd.transform.gameObject);
                 activePredators.RemoveAt(i);
                 continue;
             }
 
+            if (pd.eatCooldown > 0f)
+                pd.eatCooldown -= dt;
+
             Vector3 pos = pd.transform.position;
             Vector3 target = boundsCenter;
+            int closestFishIdx = -1;
             float bestDist2 = float.MaxValue;
-            for (int f = 0; f < activeFishCount; f += 5)
+
+            for (int f = 0; f < activeFishCount; f++)
             {
                 float d2 = (positions[f] - pos).sqrMagnitude;
-                if (d2 < bestDist2) { bestDist2 = d2; target = positions[f]; }
+                if (d2 < bestDist2)
+                {
+                    bestDist2 = d2;
+                    target = positions[f];
+                    closestFishIdx = f;
+                }
+            }
+
+            // Zjadanie najbliższej ryby po dotarciu na odległość predatorEatRadius
+            if (closestFishIdx != -1 && bestDist2 <= eatRadius2 && pd.eatCooldown <= 0f)
+            {
+                EatFishAt(closestFishIdx);
+                pd.eatCooldown = predatorEatCooldown;
             }
 
             Vector3 steer = (target - pos).normalized * predatorSpeed;

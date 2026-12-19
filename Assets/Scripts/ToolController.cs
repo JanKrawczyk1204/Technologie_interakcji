@@ -10,6 +10,7 @@ public class ToolController : MonoBehaviour
     public Camera mainCamera;
     public ToolMode currentTool = ToolMode.Food;
     public float spawnDistance = 15f;
+    public float eraserRayRadius = 3.5f;
 
     public void SelectFood() => currentTool = ToolMode.Food;
     public void SelectPredator() => currentTool = ToolMode.Predator;
@@ -38,20 +39,65 @@ public class ToolController : MonoBehaviour
         if (mouse.leftButton.wasPressedThisFrame)
         {
             Ray ray = mainCamera.ScreenPointToRay(mouse.position.ReadValue());
-            Vector3 targetPos = ray.GetPoint(spawnDistance);
 
             switch (currentTool)
             {
                 case ToolMode.Food:
-                    boidsManager.SpawnFood(targetPos);
+                    boidsManager.SpawnFood(ray.GetPoint(spawnDistance));
                     break;
                 case ToolMode.Predator:
-                    boidsManager.SpawnPredator(targetPos);
+                    boidsManager.SpawnPredator(ray.GetPoint(spawnDistance));
                     break;
                 case ToolMode.Eraser:
-                    boidsManager.RemoveNearestStimulus(targetPos, 5f);
+                    EraseAlongRay(ray, eraserRayRadius);
                     break;
             }
         }
+    }
+
+    void EraseAlongRay(Ray ray, float hitRadius)
+    {
+        // Usuń drapieżniki znajdujące się w promieniu od linii celowania (niezależnie od odległości od kamery)
+        for (int i = boidsManager.activePredators.Count - 1; i >= 0; i--)
+        {
+            var pd = boidsManager.activePredators[i];
+            if (pd.transform == null)
+            {
+                boidsManager.activePredators.RemoveAt(i);
+                continue;
+            }
+
+            if (DistanceToRay(ray, pd.transform.position) <= hitRadius)
+            {
+                Destroy(pd.transform.gameObject);
+                boidsManager.activePredators.RemoveAt(i);
+            }
+        }
+
+        // Usuń pokarm znajdujący się w promieniu od linii celowania
+        for (int i = boidsManager.activeFoods.Count - 1; i >= 0; i--)
+        {
+            var food = boidsManager.activeFoods[i];
+            if (food == null)
+            {
+                boidsManager.activeFoods.RemoveAt(i);
+                continue;
+            }
+
+            if (DistanceToRay(ray, food.position) <= hitRadius)
+            {
+                Destroy(food.gameObject);
+                boidsManager.activeFoods.RemoveAt(i);
+            }
+        }
+    }
+
+    float DistanceToRay(Ray ray, Vector3 point)
+    {
+        Vector3 toPoint = point - ray.origin;
+        float proj = Vector3.Dot(toPoint, ray.direction);
+        if (proj < 0f) return float.MaxValue; // Za kamerą
+        Vector3 closest = ray.origin + ray.direction * proj;
+        return Vector3.Distance(point, closest);
     }
 }

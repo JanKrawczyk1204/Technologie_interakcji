@@ -46,9 +46,18 @@ public class SimulationUI : MonoBehaviour
             fpsTimer = 0f;
         }
 
-        if (statsText != null && boidsManager != null)
+        if (boidsManager != null)
         {
-            statsText.text = $"FPS: {currentFps:0}\nRyby: {boidsManager.ActiveFishCount}\nDrapiezniki: {boidsManager.ActivePredatorCount}";
+            if (statsText != null)
+            {
+                statsText.text = $"FPS: {currentFps:0}\nRyby: {boidsManager.ActiveFishCount}\nDrapiezniki: {boidsManager.ActivePredatorCount}";
+            }
+
+            // Synchronizuj suwak w dół, gdy drapieżniki zjadają ryby
+            if (fishCountSlider != null && !Mathf.Approximately(fishCountSlider.value, boidsManager.ActiveFishCount))
+            {
+                fishCountSlider.SetValueWithoutNotify(boidsManager.ActiveFishCount);
+            }
         }
 
         var kb = Keyboard.current;
@@ -90,7 +99,7 @@ public class SimulationUI : MonoBehaviour
 
     void SyncSlidersFromManager()
     {
-        if (fishCountSlider != null) { fishCountSlider.minValue = 50; fishCountSlider.maxValue = 1500; fishCountSlider.value = boidsManager.targetFishCount; fishCountSlider.onValueChanged.AddListener(v => boidsManager.SetFishCount((int)v)); }
+        if (fishCountSlider != null) { fishCountSlider.minValue = 0; fishCountSlider.maxValue = 1500; fishCountSlider.value = boidsManager.targetFishCount; fishCountSlider.onValueChanged.AddListener(v => boidsManager.SetFishCount((int)v)); }
         if (separationSlider != null) { separationSlider.minValue = 0f; separationSlider.maxValue = 5f; separationSlider.value = boidsManager.separationWeight; separationSlider.onValueChanged.AddListener(v => boidsManager.separationWeight = v); }
         if (alignmentSlider != null) { alignmentSlider.minValue = 0f; alignmentSlider.maxValue = 5f; alignmentSlider.value = boidsManager.alignmentWeight; alignmentSlider.onValueChanged.AddListener(v => boidsManager.alignmentWeight = v); }
         if (cohesionSlider != null) { cohesionSlider.minValue = 0f; cohesionSlider.maxValue = 5f; cohesionSlider.value = boidsManager.cohesionWeight; cohesionSlider.onValueChanged.AddListener(v => boidsManager.cohesionWeight = v); }
